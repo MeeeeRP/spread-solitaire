@@ -31,10 +31,14 @@ jobs:
         steps:
             - name: Checkout
               uses: actions/checkout@v3
-            - name: Use Node.js ${{ matrix.node-version }}
+            - name: Set up Node.js
               uses: actions/setup-node@v3
               with:
-                  node-version: ${{ matrix.node-version }}
+                  node-version: 20 # or whatever Node version your project needs
+            # - name: Use Node.js ${{ matrix.node-version }}
+            #   uses: actions/setup-node@v3
+            #   with:
+            #       node-version: ${{ matrix.node-version }}
             - id: get-repo-values
               run: |
                   url=https://$(echo "${{github.repository}}" | sed "s/\//.github.io\//")
