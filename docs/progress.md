@@ -1,18 +1,17 @@
 Replace the empty whitespace with an `X` (e.g., `- [X]`, but do not include the backticks) when you have completed the requirement and you are ready to have it graded. Do not change the capitalized name, or you will not earn points. Do not remove incomplete requirements, simply leave them blank.
-If you are doing your own project replace with yuor own requirements/extensions. 
+If you are doing your own project replace with your own requirements/extensions.
 
-# Habit Tracker
-- [ ] NAME
-- [ ] LIST
-- [ ] ADD
-- [ ] TRACK
-- [ ] MOVE
-- [ ] GRAPH
-- [ ] REMOVE
-- [ ] TESTS
+# Spread Solitaire
+
+- [x] NAME: Name and email is visible on the top corner of the page
+- [ ] CARDS: All cards are visible on screen in a grid pattern with four empty spaces
+- [ ] MOVE: Cards may be swapped with an empty space (Card before the empty space must be the preceding card in the deck)
+- [ ] SCORE: Count how many cards are in their correct positions
+- [ ] REJECT: Attempt a non-valid move (Card to card or card to incorrect blank space)
+- [ ] RESTART: Deal a new game and reset game components
 
 Possible extension requirements (optional):
 
-- [ ] DEFAULTS
-- [ ] GOALS
-- [ ] SAVING
+- [ ] ANIMATION: Animation/visual representing swapping cards
+- [ ] SWAP: Swap cards with cards that are more than one step away
+- [ ] GUARANTEE: Game is only dealt if there is a possibility of winning
