@@ -66,11 +66,20 @@ jobs:
                   <meta http-equiv='refresh' content='0; URL=docs/quick-links' />\
                   </head><body>Redirecting to quick links page</body></html>" > ./dist/quick.html
             # Install node packages
+            - name: Cache Node.js modules
+              uses: actions/cache@v3
+              with:
+                path: |
+                  ~/.npm
+                  node_modules
+                key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+                restore-keys: |
+                  ${{ runner.os }}-node-
             - name: Install
               id: install
               run: |
                   echo "<html><body><pre>" > ./dist/installation.html
-                  npm install |& tee -a ./dist/installation.html
+                  npm ci |& tee -a ./dist/installation.html
                   echo "</pre></body></html>" >> ./dist/installation.html
                   echo "* [Installation](../installation.html)" >> docs/quick-links.md
             # Run linter
