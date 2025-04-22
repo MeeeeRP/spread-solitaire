@@ -5,6 +5,7 @@ If you are doing your own project replace with your own requirements/extensions.
 
 - [x] NAME: Name and email is visible on the top corner of the page
 - [ ] CARDS: All cards are visible on screen in a grid pattern with four empty spaces
+- [ ] SELECT: Highlight the currently active card
 - [ ] MOVE: Cards may be swapped with an empty space (Card before the empty space must be the preceding card in the deck)
 - [ ] SCORE: Count how many cards are in their correct positions
 - [ ] REJECT: Attempt a non-valid move (Card to card or card to incorrect blank space)
@@ -13,5 +14,8 @@ If you are doing your own project replace with your own requirements/extensions.
 Possible extension requirements (optional):
 
 - [ ] ANIMATION: Animation/visual representing swapping cards
+- [ ] UNDO: Undo the last movement
+- [ ] STREAK: Counts the number of games won in a row
 - [ ] SWAP: Swap cards with cards that are more than one step away
 - [ ] GUARANTEE: Game is only dealt if there is a possibility of winning
+- [ ] HINT: Gives a hint (actually helpful based on algorithm)
