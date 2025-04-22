@@ -13,6 +13,7 @@
         "coverage": "jest --coverage --watchAll=false",
         "test:json": "jest --json --watchAll=false --outputFile jest-output.json --coverage",
         "lint": "eslint . --ext .ts",
+        "eslint-output": "eslint-output ./src/**/*.ts --max-warnings 0",
         "doc": "typedoc --entryPoints src",
         "lint:fix": "eslint . --ext .ts --fix",
         "format": "prettier \"(src|test)/**/*\" --ignore-unknown"
@@ -21,7 +22,7 @@
     "author": "",
     "license": "ISC",
     "devDependencies": {
-        "@boots-edu/webz": "^0.9.12",
+        "@boots-edu/webz-cli": "^0.9.12",
         "@types/node": "^20.11.25",
         "copy-webpack-plugin": "^12.0.2",
         "clean-webpack-plugin": "^4.0.0",
@@ -41,8 +42,12 @@
         "@typescript-eslint/eslint-plugin": "^6.2.0",
         "@typescript-eslint/parser": "^6.2.0",
         "eslint": "^8.46.0",
+        "eslint-output": "^3.0.1",
         "prettier": "^3.2.4",
         "ts-node": "^10.9.2",
         "typescript": "^5.3.3"
+    },
+    "dependencies": {
+        "@boots-edu/webz": "^0.9.12"
     }
 }
