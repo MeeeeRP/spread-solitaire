@@ -134,10 +134,6 @@ jobs:
               with:
                   src: docs
                   dst: dist/docs/
-            - name: Fix permissions of dist/
-              if: ${{ !cancelled() }}
-              run: |
-                sudo chown -R "$(id -u):$(id -g)" dist/
 
             #- name: Handle Failure
             #  run: |
