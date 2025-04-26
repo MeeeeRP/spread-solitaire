@@ -65,12 +65,21 @@ jobs:
                   echo "<html><head>\
                   <meta http-equiv='refresh' content='0; URL=docs/quick-links' />\
                   </head><body>Redirecting to quick links page</body></html>" > ./dist/quick.html
+            - name: Cache Node.js modules
+              uses: actions/cache@v3
+              with:
+                  path: |
+                      ~/.npm
+                      node_modules
+                  key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+                  restore-keys: |
+                      ${{ runner.os }}-node-
             # Install node packages
             - name: Install
               id: install
               run: |
                   echo "<html><body><pre>" > ./dist/installation.html
-                  npm install |& tee -a ./dist/installation.html
+                  npm ci |& tee -a ./dist/installation.html
                   echo "</pre></body></html>" >> ./dist/installation.html
                   echo "* [Installation](../installation.html)" >> docs/quick-links.md
             # Run linter
@@ -121,10 +130,8 @@ jobs:
             - name: Generate HTML from Markdown in Docs/
               if: ${{ !cancelled() }}
               id: markdown-docs
-              uses: ldeluigi/markdown-docs@latest
-              with:
-                  src: docs
-                  dst: dist/docs/
+              run: |
+                  ./make_docs.sh
 
             #- name: Handle Failure
             #  run: |
@@ -141,7 +148,8 @@ jobs:
               uses: actions/configure-pages@v3
               if: ${{ !cancelled() }}
             - name: Upload artifact
-              uses: actions/upload-pages-artifact@v4
+              uses: actions/upload-pages-artifact@main
+              if: ${{ !cancelled() }}
               with:
                   path: "dist/"
             - name: Deploy to GitHub Pages
