@@ -162,8 +162,6 @@ VENV_DIR="${TMP_DST}/venv"
 
 echo "Checking VENV_DIR existence..."
 echo "VENV_DIR='${VENV_DIR}'"
-ls -l "${VENV_DIR}" 2>/dev/null || echo "Directory does not exist."
-ls -ld "${VENV_DIR}" 2>/dev/null || echo "Directory itself does not exist (ls -ld failed)."
 
 if [ -d "${VENV_DIR}" ]; then
     echo "Reusing cached virtualenv..."
