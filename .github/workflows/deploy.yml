@@ -26,10 +26,12 @@ jobs:
         environment:
             name: github-pages
             url: ${{ steps.deployment.outputs.page_url }}
-        runs-on: ubuntu-latest
+        runs-on: self-hosted
         steps:
             - name: Checkout
               uses: actions/checkout@v3
+              with:
+                  fetch-depth: 0
             - name: Set up Node.js
               uses: actions/setup-node@v3
               with:
@@ -66,11 +68,20 @@ jobs:
                   <meta http-equiv='refresh' content='0; URL=docs/quick-links' />\
                   </head><body>Redirecting to quick links page</body></html>" > ./dist/quick.html
             # Install node packages
+            - name: Cache Node.js modules
+              uses: actions/cache@v3
+              with:
+                  path: |
+                      ~/.npm
+                      node_modules
+                  key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+                  restore-keys: |
+                      ${{ runner.os }}-node-
             - name: Install
               id: install
               run: |
                   echo "<html><body><pre>" > ./dist/installation.html
-                  npm install |& tee -a ./dist/installation.html
+                  npm ci |& tee -a ./dist/installation.html
                   echo "</pre></body></html>" >> ./dist/installation.html
                   echo "* [Installation](../installation.html)" >> docs/quick-links.md
             # Run linter
@@ -84,7 +95,7 @@ jobs:
               id: build
               run: |
                   echo "<html><body><pre>" > ./dist/build.html
-                  npm run build |& tee -a ./dist/build.html
+                  npm run build --no-color |& tee -a ./dist/build.html
                   echo "</pre></body></html>" >> ./dist/build.html
                   echo "* [Build](../build.html)" >> docs/quick-links.md
             # Run Tests
@@ -117,14 +128,20 @@ jobs:
                   git clone https://github.com/jpwhite3/gitinspector.git
                   python ./gitinspector/gitinspector.py ./ --grading --format=html -f tsx,ts,html,css -x ./gitinspector -x ./node_modules -x ./wbcore > ./dist/git.html
                   echo "* [Git Inspector](../git.html)" >> docs/quick-links.md
+            - name: Cache venv
+              uses: actions/cache@v4
+              with:
+                  path: _tmp/venv
+                  key: venv-${{ runner.os }}-${{ hashFiles('assets/docs/requirements.txt') }}
+                  restore-keys: |
+                      venv-${{ runner.os }}-
             # Generate HTML from Markdown in Docs/
             - name: Generate HTML from Markdown in Docs/
               if: ${{ !cancelled() }}
               id: markdown-docs
-              uses: ldeluigi/markdown-docs@latest
-              with:
-                  src: docs
-                  dst: dist/docs/
+              run: |
+                  chmod +x ./make_docs.sh
+                  ./make_docs.sh
 
             #- name: Handle Failure
             #  run: |
@@ -141,7 +158,8 @@ jobs:
               uses: actions/configure-pages@v3
               if: ${{ !cancelled() }}
             - name: Upload artifact
-              uses: actions/upload-pages-artifact@v4
+              uses: actions/upload-pages-artifact@main
+              if: ${{ !cancelled() }}
               with:
                   path: "dist/"
             - name: Deploy to GitHub Pages
