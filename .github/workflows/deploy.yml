@@ -65,6 +65,7 @@ jobs:
                   echo "<html><head>\
                   <meta http-equiv='refresh' content='0; URL=docs/quick-links' />\
                   </head><body>Redirecting to quick links page</body></html>" > ./dist/quick.html
+            # Install node packages
             - name: Cache Node.js modules
               uses: actions/cache@v3
               with:
@@ -74,16 +75,6 @@ jobs:
                   key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
                   restore-keys: |
                       ${{ runner.os }}-node-
-            # Install node packages
-            - name: Cache Node.js modules
-              uses: actions/cache@v3
-              with:
-                path: |
-                  ~/.npm
-                  node_modules
-                key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
-                restore-keys: |
-                  ${{ runner.os }}-node-
             - name: Install
               id: install
               run: |
