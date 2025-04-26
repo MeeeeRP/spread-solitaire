@@ -131,6 +131,7 @@ jobs:
               if: ${{ !cancelled() }}
               id: markdown-docs
               run: |
+                  chmod +x ./make_docs.sh
                   ./make_docs.sh
 
             #- name: Handle Failure
