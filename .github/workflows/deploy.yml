@@ -93,7 +93,7 @@ jobs:
               id: build
               run: |
                   echo "<html><body><pre>" > ./dist/build.html
-                  npm run build |& tee -a ./dist/build.html
+                  npm run build --no-color |& tee -a ./dist/build.html
                   echo "</pre></body></html>" >> ./dist/build.html
                   echo "* [Build](../build.html)" >> docs/quick-links.md
             # Run Tests
