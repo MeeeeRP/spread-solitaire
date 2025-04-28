@@ -1,0 +1,10 @@
+#slots {
+    border: 2px solid black;
+    background-color: rgb(255, 0, 255);
+    display: grid;
+    gap: 1em;
+
+    grid: auto auto auto auto / auto auto auto auto auto auto auto auto auto auto auto auto auto auto;
+    background-color: dodgerblue;
+    padding: 10px;
+}
