@@ -1,10 +1,11 @@
 #slots {
     border: 2px solid black;
-    background-color: rgb(255, 0, 255);
     display: grid;
-    gap: 1em;
+    gap: 1%;
 
-    grid: auto auto auto auto / auto auto auto auto auto auto auto auto auto auto auto auto auto;
+    grid: 25% 25% 25% 25% / 6.78% 6.78% 6.78% 6.78% 6.78% 6.78% 6.78% 6.78% 6.78% 6.78% 6.78% 6.78% 6.78%;
     background-color: dodgerblue;
-    padding: 10px;
+    padding: 1%;
+    padding-bottom: 2%;
+    height: max-content;
 }

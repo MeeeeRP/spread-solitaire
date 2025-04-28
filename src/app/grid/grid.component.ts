@@ -11,10 +11,8 @@ export class GridComponent extends WebzComponent {
 
     spreadDeck(): void {
         const dealtDeck: ID[] = deal();
-        console.log(dealtDeck);
         for (let row = 0; row < 4; row++) {
             for (let column = 0; column < 13; column++) {
-                console.log("spot: " + (row * 13 + column));
                 const mySlot = new SlotComponent(
                     row,
                     column,

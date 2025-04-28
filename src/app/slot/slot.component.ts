@@ -2,6 +2,7 @@ import {
     BindAttribute,
     BindStyleToNumber,
     WebzComponent,
+    BindCSSClassToBoolean,
 } from "@boots-edu/webz";
 import html from "./slot.component.html";
 import css from "./slot.component.css";
@@ -40,7 +41,7 @@ const defaultDeck: ID[] = [
     new ID(4, "hearts"),
     new ID(3, "hearts"),
     new ID(2, "hearts"),
-    new ID(1, "hearts"),
+    //    new ID(1, "hearts"),
     new ID(13, "spades"),
     new ID(12, "spades"),
     new ID(11, "spades"),
@@ -53,7 +54,7 @@ const defaultDeck: ID[] = [
     new ID(4, "spades"),
     new ID(3, "spades"),
     new ID(2, "spades"),
-    new ID(1, "spades"),
+    //    new ID(1, "spades"),
     new ID(13, "diamonds"),
     new ID(12, "diamonds"),
     new ID(11, "diamonds"),
@@ -66,7 +67,7 @@ const defaultDeck: ID[] = [
     new ID(4, "diamonds"),
     new ID(3, "diamonds"),
     new ID(2, "diamonds"),
-    new ID(1, "diamonds"),
+    //    new ID(1, "diamonds"),
     new ID(13, "clubs"),
     new ID(12, "clubs"),
     new ID(11, "clubs"),
@@ -79,7 +80,11 @@ const defaultDeck: ID[] = [
     new ID(4, "clubs"),
     new ID(3, "clubs"),
     new ID(2, "clubs"),
-    new ID(1, "clubs"),
+    //    new ID(1, "clubs"),
+    new ID(0, "empty"),
+    new ID(0, "empty"),
+    new ID(0, "empty"),
+    new ID(0, "empty"),
 ];
 
 export function deal(): ID[] {
@@ -108,11 +113,14 @@ export class SlotComponent extends WebzComponent {
         (card: ID): string => `assets/cards/${card.toName()}.svg`,
     )
     private cardID: ID;
+    @BindCSSClassToBoolean("slot", "empty")
+    private empty: boolean;
     constructor(row: number, column: number, num: number, suit: string) {
         super(html, css);
         this.row = row;
         this.column = column;
         this.cardID = new ID(num, suit);
+        this.empty = this.cardID.getSuit() === "empty";
     }
 
     getRow(): number {

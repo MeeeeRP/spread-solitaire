@@ -5,7 +5,7 @@ If you are doing your own project replace with your own requirements/extensions.
 
 - [x] NAME: Name and email is visible on the top corner of the page
 - [x] DEAL: Randomized deck dealt without duplicate cards
-- [ ] CARDS: All cards are visible on screen in a grid pattern with four empty spaces
+- [x] CARDS: All cards are visible on screen in a grid pattern with four empty spaces
 - [ ] SELECT: Highlight the currently active card
 - [ ] MOVE: Cards may be swapped with an empty space (Card before the empty space must be the preceding card in the deck)
 - [ ] SCORE: Count how many cards are in their correct positions
