@@ -4,7 +4,7 @@
     display: grid;
     gap: 1em;
 
-    grid: auto auto auto auto / auto auto auto auto auto auto auto auto auto auto auto auto auto auto;
+    grid: auto auto auto auto / auto auto auto auto auto auto auto auto auto auto auto auto auto;
     background-color: dodgerblue;
     padding: 10px;
 }

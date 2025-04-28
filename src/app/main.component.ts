@@ -17,6 +17,6 @@ export class MainComponent extends WebzComponent {
         this.addComponent(grid, "board");
         this.board = grid;
 
-        this.board.tempDeal();
+        this.board.spreadDeck();
     }
 }
