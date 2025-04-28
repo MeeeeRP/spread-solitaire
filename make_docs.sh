@@ -159,12 +159,18 @@ if ! command -v python3 >/dev/null || ! command -v python3 -m pip >/dev/null ; t
 fi
 
 VENV_DIR="${TMP_DST}/venv"
+VENV_HASH=$(sha256sum "${ASSETS}/requirements.txt" | awk '{print $1}')
+SHARED_VENV_PARENT="/opt/shared-venvs/${VENV_HASH}"
+SHARED_VENV_DIR="${SHARED_VENV_PARENT}/venv"
 
-echo "Checking VENV_DIR existence..."
-echo "VENV_DIR='${VENV_DIR}'"
+echo "VENV_HASH=${VENV_HASH}"
+echo "Looking for shared venv at: ${SHARED_VENV_DIR}"
 
-if [ -d "${VENV_DIR}" ]; then
-    echo "Reusing cached virtualenv..."
+# If the shared venv already exists, symlink it
+if [ -d "${SHARED_VENV_DIR}" ]; then
+    echo "Shared venv found. Creating symlink..."
+    mkdir -p "$(dirname "${VENV_DIR}")"
+    ln -s "${SHARED_VENV_DIR}" "${VENV_DIR}"
     . "${VENV_DIR}/bin/activate"
 else
     echo "Creating virtualenv..."
@@ -172,6 +178,11 @@ else
     . "${VENV_DIR}/bin/activate"
     python3 -m pip install --upgrade pip
     python3 -m pip install -r "${ASSETS}/requirements.txt" || { echo "Failed to install requirements."; exit 1; }
+
+    echo "Saving venv to shared location..."
+    # Only copy once it’s fully built to avoid corrupted saves
+    mkdir -p "${SHARED_VENV_PARENT}"
+    cp -r "${VENV_DIR}" "${SHARED_VENV_PARENT}/venv"
 fi
 
 # ---------------- MkDocs ----------------
