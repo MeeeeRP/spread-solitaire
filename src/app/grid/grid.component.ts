@@ -5,6 +5,7 @@ import { SlotComponent, deal, ID } from "../slot/slot.component";
 
 export class GridComponent extends WebzComponent {
     private cards: SlotComponent[][] = [[], [], [], []];
+    private active: SlotComponent | undefined = undefined;
     constructor() {
         super(html, css);
     }
@@ -16,9 +17,15 @@ export class GridComponent extends WebzComponent {
                 const mySlot = new SlotComponent(
                     row,
                     column,
-                    dealtDeck[row * 13 + column].getNum(),
-                    dealtDeck[row * 13 + column].getSuit(),
+                    new ID(
+                        dealtDeck[row * 13 + column].getNum(),
+                        dealtDeck[row * 13 + column].getSuit(),
+                    ),
                 );
+                mySlot.clickEvent.subscribe((slot: SlotComponent) => {
+                    this.active = slot;
+                    console.log(this.active.getID());
+                });
                 this.cards[row].push(mySlot);
                 this.addComponent(mySlot, "slots");
             }

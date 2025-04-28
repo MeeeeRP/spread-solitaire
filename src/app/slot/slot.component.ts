@@ -3,6 +3,8 @@ import {
     BindStyleToNumber,
     WebzComponent,
     BindCSSClassToBoolean,
+    Click,
+    Notifier,
 } from "@boots-edu/webz";
 import html from "./slot.component.html";
 import css from "./slot.component.css";
@@ -103,6 +105,7 @@ export function deal(): ID[] {
 }
 
 export class SlotComponent extends WebzComponent {
+    clickEvent: Notifier<SlotComponent> = new Notifier();
     @BindStyleToNumber("slot", "gridRowStart")
     private row: number;
     @BindStyleToNumber("slot", "gridColumnStart")
@@ -115,12 +118,17 @@ export class SlotComponent extends WebzComponent {
     private cardID: ID;
     @BindCSSClassToBoolean("slot", "empty")
     private empty: boolean;
-    constructor(row: number, column: number, num: number, suit: string) {
+    constructor(row: number, column: number, card: ID) {
         super(html, css);
         this.row = row;
         this.column = column;
-        this.cardID = new ID(num, suit);
+        this.cardID = card;
         this.empty = this.cardID.getSuit() === "empty";
+    }
+
+    @Click("slot")
+    onClick() {
+        this.clickEvent.notify(this);
     }
 
     getRow(): number {
@@ -130,11 +138,7 @@ export class SlotComponent extends WebzComponent {
         return this.column;
     }
 
-    getSuit(): string {
-        return this.cardID.getSuit();
-    }
-
-    getNum(): number {
-        return this.cardID.getNum();
+    getID(): ID {
+        return this.cardID;
     }
 }
