@@ -1,3 +1,5 @@
+_tmp/
+
 # Logs
 logs
 *.log
@@ -43,6 +45,7 @@ node_modules/
 jspm_packages/
 dist/
 dest/
+_temp/
 
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
@@ -124,10 +127,12 @@ dist
 # Stores VSCode versions used for testing VSCode extensions
 .vscode-test
 
-package-lock.json
 # yarn v2
 .yarn/cache
 .yarn/unplugged
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Python stuff
+venv/
