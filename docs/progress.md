@@ -6,14 +6,15 @@ If you are doing your own project replace with your own requirements/extensions.
 - [x] NAME: Name and email is visible on the top corner of the page
 - [x] DEAL: Randomized deck dealt without duplicate cards
 - [x] CARDS: All cards are visible on screen in a grid pattern with four empty spaces
-- [ ] SELECT: Highlight the currently active card
+- [x] SELECT: Highlight the currently active card
 - [ ] MOVE: Cards may be swapped with an empty space (Card before the empty space must be the preceding card in the deck)
 - [ ] SCORE: Count how many cards are in their correct positions
-- [ ] REJECT: Attempt a non-valid move (Card to card or card to incorrect blank space)
+- [x] REJECT: Attempt a non-valid move (Card to card or card to incorrect blank space)
 - [ ] RESTART: Deal a new game and reset game components
 
 Possible extension requirements (optional):
 
+- [ ] RULES: A button that displays the rules
 - [ ] ANIMATION: Animation/visual representing swapping cards
 - [ ] UNDO: Undo the last movement
 - [ ] STREAK: Counts the number of games won in a row

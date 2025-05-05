@@ -10,10 +10,10 @@ import html from "./slot.component.html";
 import css from "./slot.component.css";
 
 export class ID {
-    private cardNum: number;
+    private cardRank: number;
     private cardSuit: string;
     constructor(num: number, suit: string) {
-        this.cardNum = num;
+        this.cardRank = num;
         this.cardSuit = suit;
     }
 
@@ -21,12 +21,12 @@ export class ID {
         return this.cardSuit;
     }
 
-    getNum(): number {
-        return this.cardNum;
+    getRank(): number {
+        return this.cardRank;
     }
 
     toName(): string {
-        return `${this.cardNum}_of_${this.cardSuit}`;
+        return `${this.cardRank}_of_${this.cardSuit}`;
     }
 }
 
@@ -118,6 +118,8 @@ export class SlotComponent extends WebzComponent {
     private cardID: ID;
     @BindCSSClassToBoolean("slot", "empty")
     private empty: boolean;
+    @BindCSSClassToBoolean("slot", "active")
+    private active: boolean = false;
     constructor(row: number, column: number, card: ID) {
         super(html, css);
         this.row = row;
@@ -138,7 +140,32 @@ export class SlotComponent extends WebzComponent {
         return this.column;
     }
 
-    getID(): ID {
+    getID(): ID | null {
+        if (this.empty) {
+            return null;
+        }
         return this.cardID;
+    }
+
+    setActive() {
+        this.active = !this.active;
+    }
+
+    setSlot(slot1: SlotComponent, slot2: SlotComponent) {
+        if (slot2.getID()) {
+            //not null
+            slot1 = new SlotComponent(
+                slot1.getRow(),
+                slot1.getColumn(),
+                slot2.getID()!,
+            );
+        } else {
+            slot1 = new SlotComponent(
+                slot1.getRow(),
+                slot1.getColumn(),
+                new ID(0, "empty"),
+            );
+        }
+        this.addComponent(slot1, "slot");
     }
 }
