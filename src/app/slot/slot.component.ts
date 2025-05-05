@@ -151,21 +151,15 @@ export class SlotComponent extends WebzComponent {
         this.active = !this.active;
     }
 
-    setSlot(slot1: SlotComponent, slot2: SlotComponent) {
-        if (slot2.getID()) {
+    setID(newID: ID | null) {
+        if (newID) {
             //not null
-            slot1 = new SlotComponent(
-                slot1.getRow(),
-                slot1.getColumn(),
-                slot2.getID()!,
-            );
+            this.cardID = new ID(newID.getRank(), newID.getSuit());
+            this.empty = false;
         } else {
-            slot1 = new SlotComponent(
-                slot1.getRow(),
-                slot1.getColumn(),
-                new ID(0, "empty"),
-            );
+            this.cardID = new ID(0, "empty");
+            this.empty = true;
         }
-        this.addComponent(slot1, "slot");
+        // this.addComponent(slot1, "slot");
     }
 }

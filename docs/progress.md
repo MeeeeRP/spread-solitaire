@@ -7,7 +7,7 @@ If you are doing your own project replace with your own requirements/extensions.
 - [x] DEAL: Randomized deck dealt without duplicate cards
 - [x] CARDS: All cards are visible on screen in a grid pattern with four empty spaces
 - [x] SELECT: Highlight the currently active card
-- [ ] MOVE: Cards may be swapped with an empty space (Card before the empty space must be the preceding card in the deck)
+- [x] MOVE: Cards may be swapped with an empty space (Card before the empty space must be the preceding card in the deck)
 - [ ] SCORE: Count how many cards are in their correct positions
 - [x] REJECT: Attempt a non-valid move (Card to card or card to incorrect blank space)
 - [ ] RESTART: Deal a new game and reset game components

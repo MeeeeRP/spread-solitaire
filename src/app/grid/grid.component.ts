@@ -52,11 +52,27 @@ export class GridComponent extends WebzComponent {
         let notEmpty: SlotComponent;
         if (!this.active!.getID()) {
             // not true => null => empty
+            if (this.active!.getColumn() === 0) {
+                //king case
+                if (newSlot.getID()!.getRank() === 13) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
             beforeEmpty =
                 this.cards[this.active!.getRow()][this.active!.getColumn() - 1];
             notEmpty = newSlot;
         } else if (!newSlot.getID()) {
             // empty
+            if (newSlot.getColumn() === 0) {
+                //king case
+                if (this.active!.getID()!.getRank() === 13) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
             beforeEmpty = this.cards[newSlot.getRow()][newSlot.getColumn() - 1];
             notEmpty = this.active!;
         } else {
@@ -80,7 +96,8 @@ export class GridComponent extends WebzComponent {
 
     swap(slot1: SlotComponent, slot2: SlotComponent) {
         // not a huge fan of this code
-        slot1.setSlot(this.cards[slot1.getRow()][slot1.getColumn()], slot2);
-        slot2.setSlot(this.cards[slot2.getRow()][slot2.getColumn()], slot1);
+        const temp: ID | null = slot1.getID();
+        this.cards[slot1.getRow()][slot1.getColumn()].setID(slot2.getID());
+        this.cards[slot2.getRow()][slot2.getColumn()].setID(temp);
     }
 }
