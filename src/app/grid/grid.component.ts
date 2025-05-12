@@ -134,12 +134,20 @@ export class GridComponent extends WebzComponent {
         for (let row = 0; row < 4; row++) {
             let rowTotal = 0;
             if (this.cards[row][0].getID()?.getRank() === 13) {
+                const suit = this.cards[row][0].getID()!.getSuit();
                 rowTotal = 1;
                 for (let column = 1; column < 13; column++) {
                     if (
                         this.cards[row][column].getID() &&
                         this.cards[row][column].getID()!.getRank() ===
-                            this.cards[row][column - 1].getID()!.getRank() - 1
+                            this.cards[row][column - 1].getID()!.getRank() -
+                                1 &&
+                        this.cards[row][column].getID()!.getSuit() === suit
+                    ) {
+                        rowTotal++;
+                    } else if (
+                        !this.cards[row][column].getID() &&
+                        column == 12
                     ) {
                         rowTotal++;
                     } else {

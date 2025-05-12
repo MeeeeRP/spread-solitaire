@@ -44,6 +44,8 @@ const defaultDeck: ID[] = [
     new ID(3, "hearts"),
     new ID(2, "hearts"),
     //    new ID(1, "hearts"),
+    new ID(0, "empty"),
+
     new ID(13, "spades"),
     new ID(12, "spades"),
     new ID(11, "spades"),
@@ -57,6 +59,8 @@ const defaultDeck: ID[] = [
     new ID(3, "spades"),
     new ID(2, "spades"),
     //    new ID(1, "spades"),
+    new ID(0, "empty"),
+
     new ID(13, "diamonds"),
     new ID(12, "diamonds"),
     new ID(11, "diamonds"),
@@ -70,6 +74,8 @@ const defaultDeck: ID[] = [
     new ID(3, "diamonds"),
     new ID(2, "diamonds"),
     //    new ID(1, "diamonds"),
+    new ID(0, "empty"),
+
     new ID(13, "clubs"),
     new ID(12, "clubs"),
     new ID(11, "clubs"),
@@ -84,20 +90,21 @@ const defaultDeck: ID[] = [
     new ID(2, "clubs"),
     //    new ID(1, "clubs"),
     new ID(0, "empty"),
-    new ID(0, "empty"),
-    new ID(0, "empty"),
-    new ID(0, "empty"),
+    // new ID(0, "empty"),
+    // new ID(0, "empty"),
+    // new ID(0, "empty"),
 ];
 
 export function deal(): ID[] {
     const deck: ID[] = [];
-    for (let i = 51; i >= 0; i--) {
+    for (let i = 0; i < 52; i++) {
+        // for (let i = 51; i >= 0; i--) {
         deck.push(
-            //            defaultDeck[i],
-            defaultDeck.splice(
-                Math.floor(Math.random() * (i - 0 + 1)) + 0,
-                1,
-            )[0],
+            defaultDeck[i],
+            // defaultDeck.splice(
+            //     Math.floor(Math.random() * (i - 0 + 1)) + 0,
+            //     1,
+            // )[0],
         );
     }
 
