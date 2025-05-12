@@ -1,4 +1,8 @@
-import { WebzComponent } from "@boots-edu/webz";
+import {
+    WebzComponent,
+    BindVisibleToBoolean,
+    BindValue,
+} from "@boots-edu/webz";
 import html from "./grid.component.html";
 import css from "./grid.component.css";
 import { SlotComponent, deal, ID } from "../slot/slot.component";
@@ -6,6 +10,10 @@ import { SlotComponent, deal, ID } from "../slot/slot.component";
 export class GridComponent extends WebzComponent {
     private cards: SlotComponent[][] = [[], [], [], []];
     private active: SlotComponent | undefined = undefined;
+    @BindVisibleToBoolean("game-over")
+    private gameOver: boolean = false;
+    @BindValue("score", (score: number): string => `You scored: ${score}`)
+    private score: number = 0;
     constructor() {
         super(html, css);
     }
@@ -23,9 +31,6 @@ export class GridComponent extends WebzComponent {
                     ),
                 );
                 mySlot.clickEvent.subscribe((slot: SlotComponent) => {
-                    //this.active = slot;
-                    console.log(slot.getID());
-                    console.log(this.active?.getID());
                     if (this.active) {
                         if (this.active.getID() === slot.getID()) {
                             this.active.setActive();
@@ -45,6 +50,7 @@ export class GridComponent extends WebzComponent {
                 this.addComponent(mySlot, "slots");
             }
         }
+        this.loss();
     }
 
     isValid(newSlot: SlotComponent) {
@@ -99,5 +105,50 @@ export class GridComponent extends WebzComponent {
         const temp: ID | null = slot1.getID();
         this.cards[slot1.getRow()][slot1.getColumn()].setID(slot2.getID());
         this.cards[slot2.getRow()][slot2.getColumn()].setID(temp);
+        this.loss();
+    }
+
+    loss() {
+        console.log("loss call");
+        let dead = 0;
+        for (let row = 0; row < 4; row++) {
+            for (let column = 1; column < 13; column++) {
+                // can start at 1 because it will never be loss if empty is in the first column
+                if (!this.cards[row][column].getID()) {
+                    if (this.cards[row][column - 1].getID()?.getRank() === 2) {
+                        dead++;
+                    } else if (!this.cards[row][column - 1].getID()) {
+                        dead++;
+                    }
+                }
+            }
+        }
+        console.log("dead:" + dead);
+        if (dead === 4) this.gameOver = true;
+        this.countScore();
+        console.log("score: " + this.score);
+    }
+
+    countScore() {
+        let total = 0;
+        for (let row = 0; row < 4; row++) {
+            let rowTotal = 0;
+            if (this.cards[row][0].getID()?.getRank() === 13) {
+                rowTotal = 1;
+                for (let column = 1; column < 13; column++) {
+                    if (
+                        this.cards[row][column].getID() &&
+                        this.cards[row][column].getID()!.getRank() ===
+                            this.cards[row][column - 1].getID()!.getRank() - 1
+                    ) {
+                        rowTotal++;
+                    } else {
+                        break;
+                    }
+                }
+                total += rowTotal;
+            }
+        }
+        this.score = total;
     }
 }

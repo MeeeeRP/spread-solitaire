@@ -160,6 +160,5 @@ export class SlotComponent extends WebzComponent {
             this.cardID = new ID(0, "empty");
             this.empty = true;
         }
-        // this.addComponent(slot1, "slot");
     }
 }
