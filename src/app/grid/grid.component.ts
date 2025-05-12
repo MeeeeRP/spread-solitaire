@@ -2,6 +2,7 @@ import {
     WebzComponent,
     BindVisibleToBoolean,
     BindValue,
+    Click,
 } from "@boots-edu/webz";
 import html from "./grid.component.html";
 import css from "./grid.component.css";
@@ -18,7 +19,23 @@ export class GridComponent extends WebzComponent {
         super(html, css);
     }
 
+    resetValues(): void {
+        for (let i = 0; i < 4; i++) {
+            for (let j = 0; j < 13; j++) {
+                if (this.cards[i][j]) {
+                    this.removeComponent(this.cards[i][j]);
+                }
+            }
+        }
+        this.cards = [[], [], [], []];
+        this.active = undefined;
+        this.gameOver = false;
+        this.score = 0;
+    }
+
+    @Click("reset")
     spreadDeck(): void {
+        this.resetValues();
         const dealtDeck: ID[] = deal();
         for (let row = 0; row < 4; row++) {
             for (let column = 0; column < 13; column++) {
@@ -30,6 +47,7 @@ export class GridComponent extends WebzComponent {
                         dealtDeck[row * 13 + column].getSuit(),
                     ),
                 );
+
                 mySlot.clickEvent.subscribe((slot: SlotComponent) => {
                     if (this.active) {
                         if (this.active.getID() === slot.getID()) {
@@ -53,7 +71,7 @@ export class GridComponent extends WebzComponent {
         this.loss();
     }
 
-    isValid(newSlot: SlotComponent) {
+    isValid(newSlot: SlotComponent): boolean {
         let beforeEmpty: SlotComponent;
         let notEmpty: SlotComponent;
         if (!this.active!.getID()) {
@@ -100,7 +118,7 @@ export class GridComponent extends WebzComponent {
         return false;
     }
 
-    swap(slot1: SlotComponent, slot2: SlotComponent) {
+    swap(slot1: SlotComponent, slot2: SlotComponent): void {
         // not a huge fan of this code
         const temp: ID | null = slot1.getID();
         this.cards[slot1.getRow()][slot1.getColumn()].setID(slot2.getID());
@@ -108,13 +126,13 @@ export class GridComponent extends WebzComponent {
         this.loss();
     }
 
-    loss() {
-        console.log("loss call");
+    loss(): void {
         let dead = 0;
         for (let row = 0; row < 4; row++) {
             for (let column = 1; column < 13; column++) {
                 // can start at 1 because it will never be loss if empty is in the first column
                 if (!this.cards[row][column].getID()) {
+                    // empty slot
                     if (this.cards[row][column - 1].getID()?.getRank() === 2) {
                         dead++;
                     } else if (!this.cards[row][column - 1].getID()) {
@@ -123,13 +141,11 @@ export class GridComponent extends WebzComponent {
                 }
             }
         }
-        console.log("dead:" + dead);
         if (dead === 4) this.gameOver = true;
         this.countScore();
-        console.log("score: " + this.score);
     }
 
-    countScore() {
+    countScore(): void {
         let total = 0;
         for (let row = 0; row < 4; row++) {
             let rowTotal = 0;

@@ -10,7 +10,7 @@ If you are doing your own project replace with your own requirements/extensions.
 - [x] MOVE: Cards may be swapped with an empty space (Card before the empty space must be the preceding card in the deck)
 - [x] SCORE: Count how many cards are in their correct positions
 - [x] REJECT: Attempt a non-valid move (Card to card or card to incorrect blank space)
-- [ ] RESTART: Deal a new game and reset game components
+- [x] RESTART: Deal a new game and reset game components
 
 Possible extension requirements (optional):
 
