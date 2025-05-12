@@ -8,110 +8,15 @@ import {
 } from "@boots-edu/webz";
 import html from "./slot.component.html";
 import css from "./slot.component.css";
+import { CardID } from "../card";
 
-export class ID {
-    private cardRank: number;
-    private cardSuit: string;
-    constructor(num: number, suit: string) {
-        this.cardRank = num;
-        this.cardSuit = suit;
-    }
-
-    getSuit(): string {
-        return this.cardSuit;
-    }
-
-    getRank(): number {
-        return this.cardRank;
-    }
-
-    toName(): string {
-        return `${this.cardRank}_of_${this.cardSuit}`;
-    }
-}
-
-const defaultDeck: ID[] = [
-    new ID(13, "hearts"),
-    new ID(12, "hearts"),
-    new ID(11, "hearts"),
-    new ID(10, "hearts"),
-    new ID(9, "hearts"),
-    new ID(8, "hearts"),
-    new ID(7, "hearts"),
-    new ID(6, "hearts"),
-    new ID(5, "hearts"),
-    new ID(4, "hearts"),
-    new ID(3, "hearts"),
-    new ID(2, "hearts"),
-    //    new ID(1, "hearts"),
-    new ID(0, "empty"),
-
-    new ID(13, "spades"),
-    new ID(12, "spades"),
-    new ID(11, "spades"),
-    new ID(10, "spades"),
-    new ID(9, "spades"),
-    new ID(8, "spades"),
-    new ID(7, "spades"),
-    new ID(6, "spades"),
-    new ID(5, "spades"),
-    new ID(4, "spades"),
-    new ID(3, "spades"),
-    new ID(2, "spades"),
-    //    new ID(1, "spades"),
-    new ID(0, "empty"),
-
-    new ID(13, "diamonds"),
-    new ID(12, "diamonds"),
-    new ID(11, "diamonds"),
-    new ID(10, "diamonds"),
-    new ID(9, "diamonds"),
-    new ID(8, "diamonds"),
-    new ID(7, "diamonds"),
-    new ID(6, "diamonds"),
-    new ID(5, "diamonds"),
-    new ID(4, "diamonds"),
-    new ID(3, "diamonds"),
-    new ID(2, "diamonds"),
-    //    new ID(1, "diamonds"),
-    new ID(0, "empty"),
-
-    new ID(13, "clubs"),
-    new ID(12, "clubs"),
-    new ID(11, "clubs"),
-    new ID(10, "clubs"),
-    new ID(9, "clubs"),
-    new ID(8, "clubs"),
-    new ID(7, "clubs"),
-    new ID(6, "clubs"),
-    new ID(5, "clubs"),
-    new ID(4, "clubs"),
-    new ID(3, "clubs"),
-    new ID(2, "clubs"),
-    //    new ID(1, "clubs"),
-    new ID(0, "empty"),
-    // new ID(0, "empty"),
-    // new ID(0, "empty"),
-    // new ID(0, "empty"),
-];
-
-export function deal(): ID[] {
-    const defaultCopy: ID[] = [...defaultDeck];
-    const deck: ID[] = [];
-    // for (let i = 0; i < 52; i++) {
-    for (let i = 51; i >= 0; i--) {
-        deck.push(
-            // defaultDeck[i],
-            defaultCopy.splice(
-                Math.floor(Math.random() * (i - 0 + 1)) + 0,
-                1,
-            )[0],
-        );
-    }
-
-    return deck;
-}
-
+/**
+ *  A position/slot on the grid with an identity
+ *  @export
+ *  @param {number} row The rank of the card (0-13)
+ *  @param {number} column The suit of the card "hearts", "spades", "diamonds", "clubs", or "empty"
+ *  @param {CardID} card The identity of the card
+ */
 export class SlotComponent extends WebzComponent {
     clickEvent: Notifier<SlotComponent> = new Notifier();
     @BindStyleToNumber("slot", "gridRowStart")
@@ -121,51 +26,70 @@ export class SlotComponent extends WebzComponent {
     @BindAttribute(
         "slot-image",
         "src",
-        (card: ID): string => `assets/cards/${card.toName()}.svg`,
+        (card: CardID): string => `assets/cards/${card.toName()}.svg`,
     )
-    private cardID: ID;
+    private card: CardID;
     @BindCSSClassToBoolean("slot", "empty")
     private empty: boolean;
     @BindCSSClassToBoolean("slot", "active")
     private active: boolean = false;
-    constructor(row: number, column: number, card: ID) {
+    constructor(row: number, column: number, card: CardID) {
         super(html, css);
         this.row = row;
         this.column = column;
-        this.cardID = card;
-        this.empty = this.cardID.getSuit() === "empty";
+        this.card = card;
+        this.empty = this.card.getSuit() === "empty";
     }
 
+    /**
+     *  Calls notifier for card being clicked
+     */
     @Click("slot")
     onClick() {
         this.clickEvent.notify(this);
     }
-
+    /**
+     *  Gets the row number of this slot
+     *  @returns {number} Row #
+     */
     getRow(): number {
         return this.row;
     }
+    /**
+     *  Gets the column number of this slot
+     *  @returns {number} Column #
+     */
     getColumn(): number {
         return this.column;
     }
 
-    getID(): ID | null {
+    /**
+     *  Gets the identity of the card as a CardID object or null if the slot is empty
+     *  @returns {CardID | null} Card identity or null
+     */
+    getID(): CardID | null {
         if (this.empty) {
             return null;
         }
-        return this.cardID;
+        return this.card;
     }
-
+    /**
+     *  Sets this.active to its opposite value => adding .active class to slot (highlights)
+     */
     setActive() {
         this.active = !this.active;
     }
-
-    setID(newID: ID | null) {
+    /**
+     *  Sets the identity of the card to the new identity passed or empty.
+     *  @param {CardID | null} newID New identity of card
+     */
+    setID(newID: CardID | null) {
         if (newID) {
             //not null
-            this.cardID = new ID(newID.getRank(), newID.getSuit());
+            this.card = new CardID(newID.getRank(), newID.getSuit());
             this.empty = false;
         } else {
-            this.cardID = new ID(0, "empty");
+            this.card = new CardID(0, "empty");
             this.empty = true;
         }
     }
