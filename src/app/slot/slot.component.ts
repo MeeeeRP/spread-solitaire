@@ -97,14 +97,14 @@ const defaultDeck: ID[] = [
 
 export function deal(): ID[] {
     const deck: ID[] = [];
-    for (let i = 0; i < 52; i++) {
-        // for (let i = 51; i >= 0; i--) {
+    // for (let i = 0; i < 52; i++) {
+    for (let i = 51; i >= 0; i--) {
         deck.push(
-            defaultDeck[i],
-            // defaultDeck.splice(
-            //     Math.floor(Math.random() * (i - 0 + 1)) + 0,
-            //     1,
-            // )[0],
+            // defaultDeck[i],
+            defaultDeck.splice(
+                Math.floor(Math.random() * (i - 0 + 1)) + 0,
+                1,
+            )[0],
         );
     }
 
