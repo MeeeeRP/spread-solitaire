@@ -5,6 +5,7 @@ import {
     BindCSSClassToBoolean,
     Click,
     Notifier,
+    BindStyle,
 } from "@boots-edu/webz";
 import html from "./slot.component.html";
 import css from "./slot.component.css";
@@ -31,8 +32,12 @@ export class SlotComponent extends WebzComponent {
     private card: CardID;
     @BindCSSClassToBoolean("slot", "empty")
     private empty: boolean;
-    @BindCSSClassToBoolean("slot", "active")
-    private active: boolean = false;
+    @BindStyle(
+        "slot",
+        "boxShadow",
+        (color: string) => `0px 0px 5px 6px ${color}`,
+    )
+    private highlight: string = "transparent";
     constructor(row: number, column: number, card: CardID) {
         super(html, css);
         this.row = row;
@@ -74,11 +79,13 @@ export class SlotComponent extends WebzComponent {
         return this.card;
     }
     /**
-     *  Sets this.active to its opposite value => adding .active class to slot (highlights)
+     *  Sets highlight to the corresponding highlighted color
+     *  @param {string} color Color to highlight the card
      */
-    setActive() {
-        this.active = !this.active;
+    setHighlight(color: string) {
+        this.highlight = color;
     }
+
     /**
      *  Sets the identity of the card to the new identity passed or empty.
      *  @param {CardID | null} newID New identity of card

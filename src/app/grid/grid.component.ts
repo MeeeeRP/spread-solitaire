@@ -76,17 +76,19 @@ export class GridComponent extends WebzComponent {
                 mySlot.clickEvent.subscribe((slot: SlotComponent) => {
                     if (this.active) {
                         if (this.active.getID() === slot.getID()) {
-                            this.active.setActive();
                             this.active = undefined;
+                            this.findHint();
                         } else if (this.isValid(slot)) {
                             //make move
-                            this.active.setActive();
-                            this.swap(this.active, slot);
+                            const temp = this.active; // funky order because of end highlight
                             this.active = undefined;
+                            this.findHint();
+                            this.swap(temp, slot);
                         }
                     } else {
                         this.active = slot;
-                        slot.setActive();
+                        this.findHint();
+                        slot.setHighlight("gold");
                     }
                 });
                 this.cards[row].push(mySlot);
@@ -153,7 +155,6 @@ export class GridComponent extends WebzComponent {
      *  @param {SlotComponent} slot2 Slot clicked by user or active slot (not slot1)
      */
     swap(slot1: SlotComponent, slot2: SlotComponent): void {
-        // not a huge fan of this code
         const temp: CardID | null = slot1.getID();
         this.cards[slot1.getRow()][slot1.getColumn()].setID(slot2.getID());
         this.cards[slot2.getRow()][slot2.getColumn()].setID(temp);
@@ -169,7 +170,7 @@ export class GridComponent extends WebzComponent {
             for (let column = 1; column < 13; column++) {
                 // can start at 1 because it will never be loss if empty is in the first column
                 if (!this.cards[row][column].getID()) {
-                    // empty slot
+                    // empty slot after 2 case
                     if (this.cards[row][column - 1].getID()?.getRank() === 2) {
                         dead++;
                     } else if (!this.cards[row][column - 1].getID()) {
@@ -178,18 +179,22 @@ export class GridComponent extends WebzComponent {
                 }
             }
         }
-        if (dead === 4) this.gameOver = true;
-        this.countScore();
+        if (dead === 4) {
+            this.gameOver = true;
+            this.countScore();
+        }
     }
     /**
      *  Counts the number of cards in order starting from King in every row.
      *  Updates this.score with the new value.
      */
     countScore(): void {
+        console.log("count score log");
         let total = 0;
         for (let row = 0; row < 4; row++) {
             let rowTotal = 0;
             if (this.cards[row][0].getID()?.getRank() === 13) {
+                this.cards[row][0].setHighlight("magenta");
                 const suit = this.cards[row][0].getID()!.getSuit();
                 rowTotal = 1;
                 for (let column = 1; column < 13; column++) {
@@ -200,12 +205,14 @@ export class GridComponent extends WebzComponent {
                                 1 &&
                         this.cards[row][column].getID()!.getSuit() === suit
                     ) {
+                        this.cards[row][column].setHighlight("magenta");
                         rowTotal++;
                     } else if (
                         // last card is empty +1
                         !this.cards[row][column].getID() &&
                         column == 12
                     ) {
+                        this.cards[row][column].setHighlight("magenta");
                         rowTotal++;
                     } else {
                         break;
@@ -215,5 +222,73 @@ export class GridComponent extends WebzComponent {
             }
         }
         this.score = total;
+    }
+    /**
+     *  Identifies corresponding cards to highlight in respective colors
+     *  Sets all highlights to transparent if called when nothing is active
+     */
+    findHint(): void {
+        console.log("find hint call");
+        for (let row = 0; row < 4; row++) {
+            for (let column = 0; column < 13; column++) {
+                if (this.active === undefined) {
+                    this.cards[row][column].setHighlight("transparent");
+                } else if (this.active!.getID()) {
+                    // Card exists => where it can go
+                    const target = this.active!.getID()!;
+                    const test = this.cards[row][column];
+                    //king case
+                    if (target.getRank() === 13) {
+                        if (test.getColumn() === 0 && test.getID() === null) {
+                            this.cards[row][column].setHighlight("green");
+                        }
+                    } else if (
+                        test.getID() &&
+                        test.getID()!.getSuit() === target.getSuit() &&
+                        test.getID()!.getRank() === target.getRank() + 1
+                    ) {
+                        if (test.getColumn() + 1 < 13) {
+                            if (
+                                this.cards[test.getRow()][
+                                    test.getColumn() + 1
+                                ].getID()
+                            ) {
+                                // Card => where it would have to go (Red)
+                                this.cards[test.getRow()][
+                                    test.getColumn() + 1
+                                ].setHighlight("red");
+                            } else {
+                                // Card => where it can go (green)
+                                this.cards[test.getRow()][
+                                    test.getColumn() + 1
+                                ].setHighlight("green");
+                            }
+                        }
+                    }
+                } else {
+                    // empty on left => all kings (Green)
+                    if (this.active!.getColumn() === 0) {
+                        if (this.cards[row][column].getID()?.getRank() === 13) {
+                            this.cards[row][column].setHighlight("green");
+                        }
+                    } else {
+                        // empty => the card that can go there (green)
+                        const target =
+                            this.cards[this.active!.getRow()][
+                                this.active!.getColumn() - 1
+                            ].getID();
+                        const test = this.cards[row][column].getID();
+                        if (
+                            target &&
+                            test &&
+                            test.getSuit() === target.getSuit() &&
+                            test.getRank() === target.getRank() - 1
+                        ) {
+                            this.cards[row][column].setHighlight("green");
+                        }
+                    }
+                }
+            }
+        }
     }
 }

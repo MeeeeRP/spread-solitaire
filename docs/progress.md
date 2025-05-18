@@ -20,4 +20,4 @@ Possible extension requirements (optional):
 - [ ] STREAK: Counts the number of games won in a row
 - [ ] SWAP: Swap cards with cards that are more than one step away
 - [ ] GUARANTEE: Game is only dealt if there is a possibility of winning
-- [ ] HINT: Gives a hint (actually helpful based on algorithm)
+- [x] HINT: Gives a hint (actually helpful based on algorithm)
