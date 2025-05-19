@@ -14,9 +14,9 @@ If you are doing your own project replace with your own requirements/extensions.
 
 Possible extension requirements (optional):
 
-- [ ] RULES: A button that displays the rules
+- [x] RULES: A button that displays the rules
 - [ ] ANIMATION: Animation/visual representing swapping cards
-- [ ] UNDO: Undo the last movement
+- [x] UNDO: Undo the last movement
 - [ ] STREAK: Counts the number of games won in a row
 - [ ] SWAP: Swap cards with cards that are more than one step away
 - [ ] GUARANTEE: Game is only dealt if there is a possibility of winning

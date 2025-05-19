@@ -35,6 +35,10 @@ export class GridComponent extends WebzComponent {
     constructor() {
         super(html, css);
     }
+    /**
+     * Holds the list of moves made per game
+     */
+    private recent: SlotComponent[][] = [];
 
     /**
      *  Sets the member variables of the grid to the default/empty.
@@ -51,6 +55,7 @@ export class GridComponent extends WebzComponent {
         this.active = undefined;
         this.gameOver = false;
         this.score = 0;
+        this.recent = [];
     }
     /**
      *  Populates this.cards with SlotComponent with card IDs.
@@ -150,16 +155,27 @@ export class GridComponent extends WebzComponent {
         return false;
     }
     /**
-     *  Updates this.cards places of slot1 and slot2 by swapping values.
+     *  Updates this.cards places of slot1 and slot2 by swapping values. Assigns recent to the last swap
      *  @param {SlotComponent} slot1 Slot clicked by user or active slot
      *  @param {SlotComponent} slot2 Slot clicked by user or active slot (not slot1)
      */
     swap(slot1: SlotComponent, slot2: SlotComponent): void {
+        this.recent.push([slot1, slot2]);
         const temp: CardID | null = slot1.getID();
         this.cards[slot1.getRow()][slot1.getColumn()].setID(slot2.getID());
         this.cards[slot2.getRow()][slot2.getColumn()].setID(temp);
         this.loss();
     }
+    /**
+     *  Calls the reverse of the swap that just occurred
+     */
+    undo(): void {
+        if (this.recent.length > 0) {
+            const moves: SlotComponent[] = this.recent.pop()!;
+            this.swap(moves[0], moves[1]);
+        }
+    }
+
     /**
      *  Iterates through this.cards counting how many slots cannot be used (behind a 2 or an empty slot).
      *  If the number of dead slots equals 4, ends the game.
@@ -189,7 +205,6 @@ export class GridComponent extends WebzComponent {
      *  Updates this.score with the new value.
      */
     countScore(): void {
-        console.log("count score log");
         let total = 0;
         for (let row = 0; row < 4; row++) {
             let rowTotal = 0;
@@ -228,7 +243,6 @@ export class GridComponent extends WebzComponent {
      *  Sets all highlights to transparent if called when nothing is active
      */
     findHint(): void {
-        console.log("find hint call");
         for (let row = 0; row < 4; row++) {
             for (let column = 0; column < 13; column++) {
                 if (this.active === undefined) {
@@ -241,6 +255,8 @@ export class GridComponent extends WebzComponent {
                     if (target.getRank() === 13) {
                         if (test.getColumn() === 0 && test.getID() === null) {
                             this.cards[row][column].setHighlight("green");
+                        } else if (test.getColumn() === 0) {
+                            this.cards[row][column].setHighlight("red");
                         }
                     } else if (
                         test.getID() &&
