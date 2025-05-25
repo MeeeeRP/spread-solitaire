@@ -9,7 +9,7 @@
     height: stretch;
     width: fit-content;
     z-index: 0;
-    position: fixed;
+    /* position: fixed;  allow scroll */
 }
 
 #game-over {
@@ -21,6 +21,7 @@
     display: flex; /* not working because of element display: block; */
     justify-content: center;
     padding-top: 15%;
+    top: 0;
     /* padding-left: 40%;
     padding-right: 40%; */
 }
