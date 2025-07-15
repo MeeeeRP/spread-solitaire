@@ -103,7 +103,7 @@ const defaultDeck: CardID[] = [
  *  Randomly populates cards from defaultDeck into a new array of CardID.
  *  @returns {CardID[]} A new dealt deck
  */
-export function deal(): CardID[] {
+export function dealRandom(): CardID[] {
     const defaultCopy: CardID[] = [...defaultDeck];
     const deck: CardID[] = [];
     // for (let i = 0; i < 52; i++) {
@@ -116,6 +116,28 @@ export function deal(): CardID[] {
             )[0],
         );
     }
+
+    return deck;
+}
+
+export function dealEasy(): CardID[] {
+    const defaultCopy: CardID[] = [...defaultDeck]; //this
+    const deck: CardID[] = [];
+    // for (let i = 0; i < 50; i++) {
+    //this - I switched 50 to 52
+    for (let i = 51; i >= 0; i--) {
+        deck.push(
+            // defaultDeck[i], //this
+            defaultCopy.splice(
+                Math.floor(Math.random() * (i - 0 + 1)) + 0,
+                1,
+            )[0],
+        );
+    }
+    // two issues come up: Whenever a card is called twice the pattern is most likely locked
+    // Whenever the card one after the first card moved gets moved it gets locked
+    // deck.push(defaultDeck[51]); //this
+    // deck.push(defaultDeck[50]); //this
 
     return deck;
 }

@@ -7,7 +7,7 @@ import {
 import html from "./grid.component.html";
 import css from "./grid.component.css";
 import { SlotComponent } from "../slot/slot.component";
-import { deal, CardID } from "../card";
+import { dealRandom, CardID, dealEasy } from "../card";
 
 /**
  *  The game board that holds all of the cards
@@ -39,6 +39,20 @@ export class GridComponent extends WebzComponent {
      * Holds the list of moves made per game
      */
     private recent: SlotComponent[][] = [];
+    /**
+     * Stores easy mode value
+     */
+    private easyMode: boolean = false;
+
+    /**
+     * Puts the user in easy mode (all boards generate with a possible solution, unlimited undos)
+     */
+    setEasy(easy: boolean) {
+        this.easyMode = easy;
+        console.log("I am board, I know we are in easy mode " + this.easyMode);
+        this.spreadDeck();
+        this.devShow();
+    }
 
     /**
      *  Sets the member variables of the grid to the default/empty.
@@ -66,7 +80,10 @@ export class GridComponent extends WebzComponent {
     @Click("reset")
     spreadDeck(): void {
         this.resetValues();
-        const dealtDeck: CardID[] = deal();
+        let dealtDeck: CardID[];
+        if (this.easyMode) dealtDeck = dealEasy();
+        else dealtDeck = dealRandom();
+
         for (let row = 0; row < 4; row++) {
             for (let column = 0; column < 13; column++) {
                 const mySlot = new SlotComponent(
@@ -168,11 +185,13 @@ export class GridComponent extends WebzComponent {
     }
     /**
      *  Calls the reverse of the swap that just occurred
+     *  If easy mode pops the swap of the undo from the list of moves so undos infinite
      */
     undo(): void {
         if (this.recent.length > 0) {
             const moves: SlotComponent[] = this.recent.pop()!;
             this.swap(moves[0], moves[1]);
+            if (this.easyMode) this.recent.pop()!;
         }
     }
 
@@ -304,6 +323,16 @@ export class GridComponent extends WebzComponent {
                         }
                     }
                 }
+            }
+        }
+    }
+    /**
+     *  Identifies dead ends for better testing of guarantee feature
+     */
+    devShow(): void {
+        for (let row = 0; row < 4; row++) {
+            for (let column = 0; column < 13; column++) {
+                //recursive? idk maybe I need to think about what I actually want this to do :()
             }
         }
     }

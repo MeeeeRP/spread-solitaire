@@ -1,6 +1,11 @@
 import html from "./main.component.html";
 import css from "./main.component.css";
-import { Click, WebzComponent, WebzDialog } from "@boots-edu/webz";
+import {
+    Click,
+    WebzComponent,
+    WebzDialog,
+    BindCheckedToBoolean,
+} from "@boots-edu/webz";
 import { GridComponent } from "./grid/grid.component";
 
 /**
@@ -10,16 +15,39 @@ import { GridComponent } from "./grid/grid.component";
  */
 export class MainComponent extends WebzComponent {
     private board: GridComponent;
+    @BindCheckedToBoolean("easy")
+    private easy: boolean = false;
 
     constructor() {
         super(html, css);
         const grid = new GridComponent();
+
         this.addComponent(grid, "board");
         this.board = grid;
 
         this.board.spreadDeck();
         this.rulesShow();
     }
+    /**
+     * Broadcasts easy mode (all boards generate with a possible solution, unlimited undos)
+     */
+    @Click("easy")
+    easyMode() {
+        WebzDialog.popup(
+            this,
+            "This will reset your game. Would you like to proceed?",
+            "Warning",
+            ["Yes", "Cancel"],
+        ).subscribe((value: string) => {
+            if (value === "Yes") {
+                this.easy = !this.easy;
+                this.board.setEasy(this.easy);
+            }
+            this.easy = this.easy!; // checkbox won't uncheck otherwise... I hope there is a better solution
+            console.log("Easy mode: " + this.easy);
+        });
+    }
+
     /**
      * Displays the rules popup at the start of the game and whenever the rules button is clicked
      */
