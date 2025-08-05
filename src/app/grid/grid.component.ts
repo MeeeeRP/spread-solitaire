@@ -43,6 +43,10 @@ export class GridComponent extends WebzComponent {
      * Stores easy mode value
      */
     private easyMode: boolean = false;
+    /**
+     * Indicates to spreadDeck not to deal new cards
+     */
+    private replayGame: boolean = false;
 
     /**
      * Puts the user in easy mode (all boards generate with a possible solution, unlimited undos)
@@ -81,7 +85,7 @@ export class GridComponent extends WebzComponent {
     spreadDeck(): void {
         this.resetValues();
         let dealtDeck: CardID[];
-        if (this.easyMode) dealtDeck = dealEasy();
+        if (this.easyMode) dealtDeck = dealEasy(this.replayGame);
         else dealtDeck = dealRandom();
 
         for (let row = 0; row < 4; row++) {
@@ -119,6 +123,15 @@ export class GridComponent extends WebzComponent {
         }
         this.loss();
     }
+
+    @Click("replay")
+    replay(): void {
+        console.log("replay call");
+        this.replayGame = true;
+        this.spreadDeck();
+        this.replayGame = false;
+    }
+
     /**
      *  Checks if the active slot and the passed slot can be swapped with each other.
      *  One must be empty. The card previous to the empty slot must be the same suit and -1 rank.

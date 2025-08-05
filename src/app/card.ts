@@ -35,7 +35,16 @@ export class CardID {
     toName(): string {
         return `${this.cardRank}_of_${this.cardSuit}`;
     }
+
+    equals(card: CardID): boolean {
+        return (
+            this.getRank() === card.getRank() &&
+            this.getSuit() === card.getSuit()
+        );
+    }
 }
+
+let lastDeck: CardID[] = [];
 
 const defaultDeck: CardID[] = [
     new CardID(13, "hearts"),
@@ -120,7 +129,8 @@ export function dealRandom(): CardID[] {
     return deck;
 }
 
-export function dealEasy(): CardID[] {
+export function dealEasy(replay: boolean): CardID[] {
+    if (replay) return lastDeck;
     const defaultCopy: CardID[] = [...defaultDeck]; //this
     const deck: CardID[] = [];
     // for (let i = 0; i < 50; i++) {
@@ -134,10 +144,6 @@ export function dealEasy(): CardID[] {
             )[0],
         );
     }
-    // two issues come up: Whenever a card is called twice the pattern is most likely locked
-    // Whenever the card one after the first card moved gets moved it gets locked
-    // deck.push(defaultDeck[51]); //this
-    // deck.push(defaultDeck[50]); //this
-
+    lastDeck = deck;
     return deck;
 }

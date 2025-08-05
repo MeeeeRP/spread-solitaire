@@ -5,6 +5,7 @@ import {
     WebzComponent,
     WebzDialog,
     BindCheckedToBoolean,
+    BindVisibleToBoolean,
 } from "@boots-edu/webz";
 import { GridComponent } from "./grid/grid.component";
 
@@ -16,6 +17,7 @@ import { GridComponent } from "./grid/grid.component";
 export class MainComponent extends WebzComponent {
     private board: GridComponent;
     @BindCheckedToBoolean("easy")
+    @BindVisibleToBoolean("replay")
     private easy: boolean = false;
 
     constructor() {
@@ -29,7 +31,7 @@ export class MainComponent extends WebzComponent {
         this.rulesShow();
     }
     /**
-     * Broadcasts easy mode (all boards generate with a possible solution, unlimited undos)
+     * Broadcasts easy mode (all boards generate with a possible solution, unlimited undos, replay button option)
      */
     @Click("easy")
     easyMode() {
@@ -65,5 +67,10 @@ export class MainComponent extends WebzComponent {
     @Click("undo")
     undoLast() {
         this.board.undo();
+    }
+
+    @Click("replay")
+    replayBoard() {
+        this.board.replay();
     }
 }
